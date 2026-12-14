@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin console')}"></head>
+<body>
+
+<aside th:replace="~{fragments/layout :: sidebar('admin')}"></aside>
+
+<div class="page">
+    <main class="content">
+
+        <header class="page-header">
+            <span class="eyebrow">Admin console</span>
+            <h1>Manage wiki content</h1>
+            <p th:text="|Signed in as ${session.loggedInAdmin}. Create, edit and delete articles, and add categories.|">
+                Signed in as admin.
+            </p>
+        </header>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+        <div class="action-row">
+            <a th:href="@{/admin/articles/new}" class="btn btn-primary">Create New Article</a>
+            <a th:href="@{/admin/categories/new}" class="btn btn-secondary">Create New Category</a>
+            <a th:href="@{/articles}" class="btn btn-secondary">View public site</a>
+        </div>
+
+        <h2 style="font-size:18px; margin:26px 0 12px;">All articles</h2>
+
+        <div th:if="${#lists.isEmpty(articles)}" class="empty-state">
+            No articles yet. Use "Create New Article" to add the first one.
+        </div>
+
+        <table class="data-table" th:unless="${#lists.isEmpty(articles)}">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Created</th>
+                <th style="width:170px;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="article : ${articles}">
+                <td>
+                    <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">American Revolution</a>
+                </td>
+                <td class="cell-muted" th:text="${article.category.name}">History</td>
+                <td class="cell-muted"
+                    th:text="${#temporals.format(article.createdDate, 'd MMMM yyyy')}">20 March 2023</td>
+                <td>
+                    <div class="table-actions">
+                        <a class="btn btn-secondary btn-sm"
+                           th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
+                        <a class="btn btn-danger btn-sm"
+                           th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h2 style="font-size:18px; margin:30px 0 12px;">Categories</h2>
+
+        <table class="data-table" th:unless="${#lists.isEmpty(categories)}">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="category : ${categories}">
+                <td>
+                    <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">History</a>
+                </td>
+                <td class="cell-muted" th:text="${category.description}">Past events.</td>
+            </tr>
+            </tbody>
+        </table>
+
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+
+</body>
+</html>

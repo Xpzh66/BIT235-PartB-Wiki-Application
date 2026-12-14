@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create category')}"></head>
+<body>
+
+<aside th:replace="~{fragments/layout :: sidebar('admin')}"></aside>
+
+<div class="page">
+    <main class="content">
+
+        <header class="page-header">
+            <span class="eyebrow">Admin console</span>
+            <h1>Create a new category</h1>
+            <p>A category groups articles, for example History or Technology.</p>
+        </header>
+
+        <div th:if="${formError}" class="alert alert-error" th:text="${formError}"></div>
+
+        <form class="form-card" th:object="${categoryForm}" method="post"
+              th:action="@{/admin/categories}" id="categoryForm" novalidate>
+
+            <div class="form-group">
+                <label for="name">Category name</label>
+                <input type="text" id="name" class="form-control" th:field="*{name}"
+                       required minlength="3" maxlength="80" placeholder="For example: History">
+                <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description <span class="form-hint">optional</span></label>
+                <input type="text" id="description" class="form-control" th:field="*{description}"
+                       maxlength="255" placeholder="One short sentence about this category">
+                <span class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Create category</button>
+                <a th:href="@{/admin}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+
+</body>
+</html>

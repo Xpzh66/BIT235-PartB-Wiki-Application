@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Articles')}"></head>
+<body>
+
+<aside th:replace="~{fragments/layout :: sidebar('articles')}"></aside>
+
+<div class="page">
+    <main class="content">
+
+        <header class="page-header">
+            <span class="eyebrow">Browse</span>
+            <h1>All articles</h1>
+            <p th:text="${#lists.size(articles)} + ' wiki pages published.'">3 wiki pages published.</p>
+        </header>
+
+        <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+        <!-- Edit / Delete shortcuts are only rendered for a logged-in admin -->
+        <div class="action-row" th:if="${session.loggedInAdmin != null}">
+            <a th:href="@{/admin/articles/new}" class="btn btn-primary">Create New Article</a>
+            <a th:href="@{/admin/categories/new}" class="btn btn-secondary">Create New Category</a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(articles)}" class="empty-state">
+            No articles yet. Sign in to create the first one.
+        </div>
+
+        <article class="article-card" th:each="article : ${articles}">
+            <h2>
+                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+            </h2>
+            <div class="article-meta">
+                <span th:text="|Created: ${#temporals.format(article.createdDate, 'd MMMM yyyy')}|">Created: 20 March 2023</span>
+                <span>
+                    Category:
+                    <a th:href="@{/categories/{id}(id=${article.category.id})}"
+                       th:text="${article.category.name}">History</a>
+                </span>
+            </div>
+            <p class="article-preview" th:text="${article.preview}">Short preview of the article body.</p>
+            <div class="card-actions">
+                <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &raquo;</a>
+                <div class="table-actions" th:if="${session.loggedInAdmin != null}">
+                    <a class="btn btn-secondary btn-sm" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
+                    <a class="btn btn-danger btn-sm" th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+
+</body>
+</html>

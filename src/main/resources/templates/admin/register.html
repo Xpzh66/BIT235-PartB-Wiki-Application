@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register admin')}"></head>
+<body>
+
+<aside th:replace="~{fragments/layout :: sidebar('admin')}"></aside>
+
+<div class="page">
+    <main class="content">
+
+        <div class="auth-wrap">
+            <div class="auth-card">
+                <h1>Register an admin</h1>
+                <p class="auth-sub">The password is stored as a BCrypt hash, never as plain text.</p>
+
+                <div th:if="${registerError}" class="alert alert-error" th:text="${registerError}">
+                    Registration failed.
+                </div>
+
+                <form th:action="@{/admin/register}" method="post" novalidate>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" class="form-control"
+                               th:value="${username}" minlength="3" maxlength="50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password <span class="form-hint">at least 4 characters</span></label>
+                        <input type="password" id="password" name="password" class="form-control"
+                               minlength="4" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control"
+                               minlength="4" required>
+                    </div>
+
+                    <div class="auth-buttons">
+                        <a th:href="@{/admin/login}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+
+</body>
+</html>

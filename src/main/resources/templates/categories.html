@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categories')}"></head>
+<body>
+
+<aside th:replace="~{fragments/layout :: sidebar('categories')}"></aside>
+
+<div class="page">
+    <main class="content">
+
+        <header class="page-header">
+            <span class="eyebrow">Browse</span>
+            <h1>Categories</h1>
+            <p>Every article belongs to one category. Select a category to see its pages.</p>
+        </header>
+
+        <div class="action-row" th:if="${session.loggedInAdmin != null}">
+            <a th:href="@{/admin/categories/new}" class="btn btn-primary">Create New Category</a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(categories)}" class="empty-state">
+            No categories have been created yet.
+        </div>
+
+        <div class="article-card" th:each="category : ${categories}">
+            <h2>
+                <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">History</a>
+            </h2>
+            <p class="article-preview" th:text="${category.description}">Category description.</p>
+            <div class="article-meta" style="margin-top:10px;">
+                <span class="tag"
+                      th:text="${articleCounts[category.id] == 1 ? '1 article' : articleCounts[category.id] + ' articles'}">3 articles</span>
+            </div>
+        </div>
+
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+
+</body>
+</html>

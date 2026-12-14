@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${article.title})}"></head>
+<body>
+
+<aside th:replace="~{fragments/layout :: sidebar('articles')}"></aside>
+
+<div class="page">
+    <main class="content">
+
+        <article class="card">
+            <span class="eyebrow">Wiki page</span>
+            <h1 th:text="${article.title}" style="margin:0 0 10px; font-size:27px;">American Revolution</h1>
+
+            <div class="article-meta">
+                <span th:text="|Created: ${#temporals.format(article.createdDate, 'd MMMM yyyy')}|">Created: 20 March 2023</span>
+                <span>
+                    Category:
+                    <!-- The category name links to every article in that category -->
+                    <a th:href="@{/categories/{id}(id=${article.category.id})}"
+                       th:text="${article.category.name}">History</a>
+                </span>
+            </div>
+
+            <hr style="border:none; border-top:1px solid #e4e7ec; margin:16px 0 20px;">
+
+            <!-- th:text escapes the value, so any HTML typed by an admin is shown as text (XSS safe) -->
+            <p class="article-body" th:text="${article.content}">Article body text.</p>
+
+            <div class="action-row" style="margin-top:24px; margin-bottom:0;"
+                 th:if="${session.loggedInAdmin != null}">
+                <a class="btn btn-secondary btn-sm" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
+                <a class="btn btn-danger btn-sm" th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+            </div>
+        </article>
+
+        <div class="action-row">
+            <a th:href="@{/articles}" class="btn btn-secondary">&laquo; Back to all articles</a>
+            <a th:href="@{/}" class="btn btn-secondary">Home</a>
+        </div>
+
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+
+</body>
+</html>

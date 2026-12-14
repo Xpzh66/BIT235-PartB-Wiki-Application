@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Delete article')}"></head>
+<body>
+
+<aside th:replace="~{fragments/layout :: sidebar('admin')}"></aside>
+
+<div class="page">
+    <main class="content">
+
+        <header class="page-header">
+            <span class="eyebrow">Admin console</span>
+            <h1>Delete article</h1>
+            <p>This step asks for confirmation before anything is removed from the database.</p>
+        </header>
+
+        <div class="confirm-card">
+            <div class="confirm-head">Delete article?</div>
+            <div class="confirm-body">
+                <h2 th:text="|Are you sure you want to delete &quot;${article.title}&quot;?|">
+                    Are you sure you want to delete this article?
+                </h2>
+                <p class="confirm-note">This action cannot be undone.</p>
+
+                <div class="article-meta" style="margin-top:14px;">
+                    <span th:text="|Created: ${#temporals.format(article.createdDate, 'd MMMM yyyy')}|">Created: 20 March 2023</span>
+                    <span th:text="|Category: ${article.category.name}|">Category: History</span>
+                </div>
+
+                <div class="confirm-actions">
+                    <a th:href="@{/admin}" class="btn btn-secondary">Cancel</a>
+                    <form th:action="@{/admin/articles/{id}/delete(id=${article.id})}" method="post">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</div>
+
+</body>
+</html>
