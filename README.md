@@ -46,7 +46,18 @@ A new admin can also be created with the **Register** button on the login page.
 
 ---
 
-## 2. Project structure
+## 2. User interface
+
+Every page is rendered from the same Thymeleaf fragment, so the white top
+navigation bar (logo, Home / Articles / Categories / Admin, the signed-in admin
+and Logout) and the footer with the web master name never change. The pages are
+built from a small design system in `static/css/style.css`: a teal accent colour
+(`#0f766e`), rounded cards, soft shadows and one stylesheet shared by all views.
+The home page opens with a gradient hero and a three card preview of the newest
+articles; the article list adds a row of category filter chips; the admin console
+shows counters, action buttons and two data tables.
+
+## 3. Project structure
 
 ```
 wiki-app
@@ -86,10 +97,10 @@ wiki-app
     │       ├── application.properties
     │       ├── static
     │       │   ├── css/style.css             External stylesheet
-    │       │   ├── images/logo.svg           Logo used in the navigation pane
+    │       │   ├── images/logo.svg           Logo used in the navigation bar
     │       │   └── js/admin-validation.js    JavaScript form validation
     │       └── templates
-    │           ├── fragments/layout.html     Shared head, navigation and footer
+    │           ├── fragments/layout.html     Shared head, top navigation bar and footer
     │           ├── home.html
     │           ├── articles.html
     │           ├── article.html
@@ -109,7 +120,7 @@ wiki-app
 
 ---
 
-## 3. Request flow (MVC)
+## 4. Request flow (MVC)
 
 Example: the admin deletes an article.
 
@@ -128,11 +139,11 @@ Example: the admin deletes an article.
 
 ---
 
-## 4. Requirements covered
+## 5. Requirements covered
 
 | Requirement | Where |
 |---|---|
-| Navigation pane on every page (Home, Articles, Categories, Admin, Logout) | `templates/fragments/layout.html` |
+| Navigation bar on every page (Home, Articles, Categories, Admin, Logout) | `templates/fragments/layout.html` (top bar) |
 | Home page with 120–150 character previews and "Read more" | `home.html`, `Article.getPreview()` |
 | Single article page with created date and category link | `article.html` |
 | Admin area protected by session, redirect to login | `AdminAuthInterceptor`, `WebMvcConfig` |
@@ -149,7 +160,7 @@ Example: the admin deletes an article.
 
 ---
 
-## 5. Tests
+## 6. Tests
 
 ```bash
 mvn test

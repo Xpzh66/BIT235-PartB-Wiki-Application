@@ -3,44 +3,55 @@
 <head th:replace="~{fragments/layout :: head('Home')}"></head>
 <body>
 
-<aside th:replace="~{fragments/layout :: sidebar('home')}"></aside>
+<header th:replace="~{fragments/layout :: topbar('home')}"></header>
 
-<div class="page">
-    <main class="content">
+<main class="container">
 
-        <div th:if="${param.loggedOut}" class="alert alert-info">You have been logged out.</div>
+    <div th:if="${param.loggedOut}" class="alert alert-info">You have been logged out.</div>
 
-        <header class="page-header">
-            <span class="eyebrow">Wiki Content Management</span>
-            <h1>Recent articles</h1>
-            <p>A small wiki built with Spring Boot MVC, Thymeleaf and JPA. Browse freely, sign in to edit.</p>
-        </header>
+    <!-- Hero: the first thing a visitor sees -->
+    <section class="hero">
+        <span class="hero-eyebrow">Wiki content management</span>
+        <h1 th:if="${session.loggedInAdmin != null}"
+            th:text="|Welcome back, ${session.loggedInAdmin}.|">Welcome back, admin.</h1>
+        <h1 th:unless="${session.loggedInAdmin != null}">A place to read, learn and share knowledge.</h1>
+        <p>A small wiki built with Spring Boot MVC, Thymeleaf and Spring Data JPA.
+            Browse every page freely, then sign in to create, edit or delete content.</p>
+        <a th:href="@{/articles}" class="btn btn-light">Browse all articles</a>
+        <a th:if="${session.loggedInAdmin != null}" th:href="@{/admin}"
+           class="btn btn-ghost-light">Open admin console</a>
+    </section>
 
-        <!-- Preview of the newest articles. The teaser text comes from Article.getPreview() -->
-        <div th:if="${#lists.isEmpty(recentArticles)}" class="empty-state">
-            No articles have been published yet.
-        </div>
+    <div class="section-head">
+        <h2>Recent articles</h2>
+        <a th:href="@{/articles}">View all &rarr;</a>
+    </div>
 
+    <div th:if="${#lists.isEmpty(recentArticles)}" class="empty">
+        No articles have been published yet. Sign in to create the first one.
+    </div>
+
+    <!-- Preview of the newest articles. The teaser text comes from Article.getPreview() -->
+    <div class="card-grid" th:unless="${#lists.isEmpty(recentArticles)}">
         <article class="article-card" th:each="article : ${recentArticles}">
-            <h2>
-                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
-            </h2>
-            <div class="article-meta">
-                <span th:text="|Created: ${#temporals.format(article.createdDate, 'd MMMM yyyy')}|">Created: 20 March 2023</span>
-                <span>
-                    Category:
-                    <a th:href="@{/categories/{id}(id=${article.category.id})}"
-                       th:text="${article.category.name}">History</a>
-                </span>
+            <div>
+                <a class="chip" th:href="@{/categories/{id}(id=${article.category.id})}"
+                   th:text="${article.category.name}">History</a>
             </div>
-            <p class="article-preview" th:text="${article.preview}">Short preview of the article body.</p>
-            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &raquo;</a>
+            <h3>
+                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+            </h3>
+            <div class="meta">
+                <span th:text="${#temporals.format(article.createdDate, 'd MMMM yyyy')}">20 March 2023</span>
+            </div>
+            <p th:text="${article.preview}">Short preview of the article body.</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
         </article>
+    </div>
 
-    </main>
+</main>
 
-    <footer th:replace="~{fragments/layout :: footer}"></footer>
-</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 
 </body>
 </html>

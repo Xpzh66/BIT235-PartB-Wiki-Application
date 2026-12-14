@@ -3,59 +3,70 @@
 <head th:replace="~{fragments/layout :: head('Admin login')}"></head>
 <body>
 
-<aside th:replace="~{fragments/layout :: sidebar('admin')}"></aside>
+<header th:replace="~{fragments/layout :: topbar('admin')}"></header>
 
-<div class="page">
-    <main class="content">
+<main class="container">
 
-        <div class="auth-wrap">
-            <div class="auth-card">
-                <h1>Admin login</h1>
-                <p class="auth-sub">Sign in to manage articles and categories.</p>
+    <div class="auth-layout">
 
-                <div th:if="${param.required}" class="alert alert-error">
-                    Please log in to open the admin area.
-                </div>
-                <div th:if="${param.registered}" class="alert alert-success">
-                    Account created. You can log in now.
-                </div>
-                <div th:if="${loginError}" class="alert alert-error" th:text="${loginError}">
-                    Incorrect username or password.
-                </div>
+        <!-- Brand side of the split card -->
+        <aside class="auth-aside">
+            <span class="auth-logo">
+                <img th:src="@{/images/logo.svg}" alt="BIT235 Wiki logo">
+            </span>
+            <h2>WikiSpace</h2>
+            <p>Read every page as a visitor. Sign in to create, edit and delete the content behind this wiki.</p>
+        </aside>
 
-                <!--
-                  The password is posted over HTTP to AdminController.login,
-                  where it is compared with the BCrypt hash stored in the database.
-                -->
-                <form th:action="@{/admin/login}" method="post" novalidate>
-                    <div class="form-group">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" name="username" class="form-control"
-                               th:value="${username}" autocomplete="username" required autofocus>
-                    </div>
+        <!-- Form side -->
+        <section class="auth-body">
+            <h1>Admin login</h1>
+            <p class="auth-sub">Sign in to manage articles and categories.</p>
 
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" class="form-control"
-                               autocomplete="current-password" required>
-                    </div>
-
-                    <div class="auth-buttons">
-                        <a th:href="@{/admin/register}" class="btn btn-secondary">Register</a>
-                        <button type="submit" class="btn btn-primary">Log in</button>
-                    </div>
-                </form>
-
-                <p class="auth-footer">
-                    Test account: <strong>1</strong> / <strong>1</strong>
-                </p>
+            <div th:if="${param.required}" class="alert alert-error">
+                Please log in to open the admin area.
             </div>
-        </div>
+            <div th:if="${param.registered}" class="alert alert-success">
+                Account created. You can log in now.
+            </div>
+            <div th:if="${loginError}" class="alert alert-error" th:text="${loginError}">
+                Incorrect username or password.
+            </div>
 
-    </main>
+            <!--
+              The password is posted over HTTP to AdminController.login,
+              where it is compared with the BCrypt hash stored in the database.
+            -->
+            <form th:action="@{/admin/login}" method="post" novalidate>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="input"
+                           th:value="${username}" autocomplete="username" placeholder="admin"
+                           required autofocus>
+                </div>
 
-    <footer th:replace="~{fragments/layout :: footer}"></footer>
-</div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="input"
+                           autocomplete="current-password" placeholder="Your password" required>
+                </div>
+
+                <div class="auth-buttons">
+                    <a th:href="@{/admin/register}" class="btn btn-secondary">Register</a>
+                    <button type="submit" class="btn btn-primary">Log in</button>
+                </div>
+            </form>
+
+            <p class="auth-note">
+                Test account: <strong>1</strong> / <strong>1</strong> &middot; Default admin: <strong>admin</strong> / <strong>admin123</strong>
+            </p>
+        </section>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 
 </body>
 </html>

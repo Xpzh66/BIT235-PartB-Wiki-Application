@@ -2,9 +2,9 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <!--
   Shared Thymeleaf fragments.
-  head  : html head for every page (title, css, favicon)
-  sidebar: the navigation pane used on every page
-  footer: web master credit used on every page
+  head   : html head for every page (title, css, favicon)
+  topbar : the white navigation bar shown on every page
+  footer : web master credit shown on every page
 -->
 <head th:fragment="head(pageTitle)">
     <meta charset="UTF-8">
@@ -16,49 +16,43 @@
 
 <body>
 
-<!-- ============ Navigation pane (shared by all pages) ============ -->
-<aside class="sidebar" th:fragment="sidebar(activePage)">
-    <div class="brand">
-        <img th:src="@{/images/logo.svg}" alt="BIT235 Wiki logo" class="brand-logo">
-        <div class="brand-text">
-            <span class="brand-name">WikiSpace</span>
-            <span class="brand-sub">BIT235 Wiki</span>
-        </div>
-    </div>
+<!-- ============ Top navigation (shared by all pages) ============ -->
+<header class="topbar" th:fragment="topbar(activePage)">
+    <div class="topbar-inner">
 
-    <nav class="nav">
-        <a th:href="@{/}" class="nav-link" th:classappend="${activePage == 'home'} ? 'active'">
-            <span class="nav-dot"></span>Home
+        <a class="brand" th:href="@{/}">
+            <img th:src="@{/images/logo.svg}" alt="BIT235 Wiki logo" class="brand-logo">
+            <span>WikiSpace</span>
         </a>
-        <a th:href="@{/articles}" class="nav-link" th:classappend="${activePage == 'articles'} ? 'active'">
-            <span class="nav-dot"></span>Articles
-        </a>
-        <a th:href="@{/categories}" class="nav-link" th:classappend="${activePage == 'categories'} ? 'active'">
-            <span class="nav-dot"></span>Categories
-        </a>
-        <a th:href="@{/admin}" class="nav-link" th:classappend="${activePage == 'admin'} ? 'active'">
-            <span class="nav-dot"></span>Admin
-        </a>
-    </nav>
 
-    <div class="sidebar-footer">
-        <!-- Logout only appears when a client is logged in -->
-        <div th:if="${session.loggedInAdmin != null}" class="session-box">
-            <span class="session-label">Signed in as</span>
-            <span class="session-user" th:text="${session.loggedInAdmin}">admin</span>
-            <a th:href="@{/admin/logout}" class="btn btn-ghost btn-block">Logout</a>
+        <nav class="topnav">
+            <a th:href="@{/}" th:classappend="${activePage == 'home'} ? 'active'">Home</a>
+            <a th:href="@{/articles}" th:classappend="${activePage == 'articles'} ? 'active'">Articles</a>
+            <a th:href="@{/categories}" th:classappend="${activePage == 'categories'} ? 'active'">Categories</a>
+            <a th:href="@{/admin}" th:classappend="${activePage == 'admin'} ? 'active'">Admin</a>
+        </nav>
+
+        <div class="topbar-right">
+            <!-- Session state is decided by AdminAuthInterceptor -->
+            <div th:if="${session.loggedInAdmin != null}" class="user-chip">
+                <span class="avatar" th:text="${#strings.substring(session.loggedInAdmin, 0, 1)}">A</span>
+                <span th:text="|Signed in as ${session.loggedInAdmin}|">Signed in as admin</span>
+            </div>
+            <a th:if="${session.loggedInAdmin != null}" th:href="@{/admin/logout}"
+               class="btn btn-secondary btn-sm">Logout</a>
+            <a th:if="${session.loggedInAdmin == null}" th:href="@{/admin/login}"
+               class="btn btn-primary btn-sm">Login</a>
         </div>
-        <div th:if="${session.loggedInAdmin == null}" class="session-box">
-            <span class="session-label">Not signed in</span>
-            <a th:href="@{/admin/login}" class="btn btn-ghost btn-block">Login</a>
-        </div>
+
     </div>
-</aside>
+</header>
 
 <!-- ============ Footer (shared by all pages) ============ -->
 <footer class="site-footer" th:fragment="footer">
-    <p>BIT235 Object Oriented Programming &middot; Assessment 2 Part B &middot; Wiki Content Management</p>
-    <p>Web master: <strong>Guanzhang He</strong></p>
+    <div class="footer-inner">
+        <span>BIT235 Object Oriented Programming &middot; Assessment 2 Part B &middot; Wiki Content Management</span>
+        <span>Web master: <strong>Guanzhang He</strong></span>
+    </div>
 </footer>
 
 </body>

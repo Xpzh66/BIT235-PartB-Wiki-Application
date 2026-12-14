@@ -3,53 +3,72 @@
 <head th:replace="~{fragments/layout :: head('Admin console')}"></head>
 <body>
 
-<aside th:replace="~{fragments/layout :: sidebar('admin')}"></aside>
+<header th:replace="~{fragments/layout :: topbar('admin')}"></header>
 
-<div class="page">
-    <main class="content">
+<main class="container">
 
-        <header class="page-header">
-            <span class="eyebrow">Admin console</span>
-            <h1>Manage wiki content</h1>
-            <p th:text="|Signed in as ${session.loggedInAdmin}. Create, edit and delete articles, and add categories.|">
-                Signed in as admin.
-            </p>
-        </header>
+    <header class="page-head">
+        <span class="eyebrow">Admin console</span>
+        <h1>Manage wiki content</h1>
+        <p th:text="|Signed in as ${session.loggedInAdmin}. Create, edit and delete articles, and add categories.|">
+            Signed in as admin.
+        </p>
+    </header>
 
-        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
-        <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
 
-        <div class="action-row">
-            <a th:href="@{/admin/articles/new}" class="btn btn-primary">Create New Article</a>
-            <a th:href="@{/admin/categories/new}" class="btn btn-secondary">Create New Category</a>
-            <a th:href="@{/articles}" class="btn btn-secondary">View public site</a>
+    <!-- Quick overview numbers -->
+    <div class="stat-grid">
+        <div class="stat">
+            <span class="stat-label">Articles</span>
+            <span class="stat-value" th:text="${#lists.size(articles)}">5</span>
         </div>
-
-        <h2 style="font-size:18px; margin:26px 0 12px;">All articles</h2>
-
-        <div th:if="${#lists.isEmpty(articles)}" class="empty-state">
-            No articles yet. Use "Create New Article" to add the first one.
+        <div class="stat">
+            <span class="stat-label">Categories</span>
+            <span class="stat-value" th:text="${#lists.size(categories)}">3</span>
         </div>
+        <div class="stat">
+            <span class="stat-label">Signed in as</span>
+            <span class="stat-value" style="font-size:20px;" th:text="${session.loggedInAdmin}">admin</span>
+        </div>
+    </div>
 
-        <table class="data-table" th:unless="${#lists.isEmpty(articles)}">
+    <div class="filter-row">
+        <a th:href="@{/admin/articles/new}" class="btn btn-primary">Create New Article</a>
+        <a th:href="@{/admin/categories/new}" class="btn btn-secondary">Create New Category</a>
+        <a th:href="@{/articles}" class="btn btn-secondary">View public site</a>
+    </div>
+
+    <div class="table-toolbar">
+        <h2>All articles</h2>
+        <span class="muted" th:text="${#lists.size(articles)} + ' item(s)'">5 items</span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(articles)}" class="empty">
+        No articles yet. Use "Create New Article" to add the first one.
+    </div>
+
+    <div class="table-card" th:unless="${#lists.isEmpty(articles)}">
+        <table class="data">
             <thead>
             <tr>
                 <th>Title</th>
                 <th>Category</th>
                 <th>Created</th>
-                <th style="width:170px;">Actions</th>
+                <th style="width:170px; text-align:right;">Actions</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="article : ${articles}">
-                <td>
+                <td class="title">
                     <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">American Revolution</a>
                 </td>
-                <td class="cell-muted" th:text="${article.category.name}">History</td>
-                <td class="cell-muted"
-                    th:text="${#temporals.format(article.createdDate, 'd MMMM yyyy')}">20 March 2023</td>
+                <td><span class="chip" th:text="${article.category.name}">History</span></td>
+                <td class="muted"
+                    th:text="${#temporals.format(article.createdDate, 'd MMM yyyy')}">20 Mar 2023</td>
                 <td>
-                    <div class="table-actions">
+                    <div class="row-actions">
                         <a class="btn btn-secondary btn-sm"
                            th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
                         <a class="btn btn-danger btn-sm"
@@ -59,30 +78,35 @@
             </tr>
             </tbody>
         </table>
+    </div>
 
-        <h2 style="font-size:18px; margin:30px 0 12px;">Categories</h2>
+    <div class="table-toolbar">
+        <h2>Categories</h2>
+        <span class="muted" th:text="${#lists.size(categories)} + ' item(s)'">3 items</span>
+    </div>
 
-        <table class="data-table" th:unless="${#lists.isEmpty(categories)}">
+    <div class="table-card" th:unless="${#lists.isEmpty(categories)}">
+        <table class="data">
             <thead>
             <tr>
-                <th>Name</th>
+                <th style="width:220px;">Name</th>
                 <th>Description</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="category : ${categories}">
-                <td>
+                <td class="title">
                     <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">History</a>
                 </td>
-                <td class="cell-muted" th:text="${category.description}">Past events.</td>
+                <td class="muted" th:text="${category.description}">Past events.</td>
             </tr>
             </tbody>
         </table>
+    </div>
 
-    </main>
+</main>
 
-    <footer th:replace="~{fragments/layout :: footer}"></footer>
-</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 
 </body>
 </html>

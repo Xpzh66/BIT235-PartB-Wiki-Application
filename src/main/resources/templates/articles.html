@@ -3,55 +3,58 @@
 <head th:replace="~{fragments/layout :: head('Articles')}"></head>
 <body>
 
-<aside th:replace="~{fragments/layout :: sidebar('articles')}"></aside>
+<header th:replace="~{fragments/layout :: topbar('articles')}"></header>
 
-<div class="page">
-    <main class="content">
+<main class="container">
 
-        <header class="page-header">
-            <span class="eyebrow">Browse</span>
-            <h1>All articles</h1>
-            <p th:text="${#lists.size(articles)} + ' wiki pages published.'">3 wiki pages published.</p>
-        </header>
+    <header class="page-head">
+        <span class="eyebrow">Browse</span>
+        <h1>All articles</h1>
+        <p th:text="${#lists.size(articles)} + ' wiki pages published, newest first.'">3 wiki pages published.</p>
+    </header>
 
-        <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
 
-        <!-- Edit / Delete shortcuts are only rendered for a logged-in admin -->
-        <div class="action-row" th:if="${session.loggedInAdmin != null}">
-            <a th:href="@{/admin/articles/new}" class="btn btn-primary">Create New Article</a>
-            <a th:href="@{/admin/categories/new}" class="btn btn-secondary">Create New Category</a>
-        </div>
+    <!-- Category filter: All is the current page, every other chip links to its category page -->
+    <div class="filter-row">
+        <a th:href="@{/articles}" class="filter-chip active">All</a>
+        <a th:each="category : ${categories}"
+           th:href="@{/categories/{id}(id=${category.id})}"
+           class="filter-chip" th:text="${category.name}">History</a>
+    </div>
 
-        <div th:if="${#lists.isEmpty(articles)}" class="empty-state">
-            No articles yet. Sign in to create the first one.
-        </div>
+    <!-- Edit / Delete shortcuts are only rendered for a logged-in admin -->
+    <div class="filter-row" th:if="${session.loggedInAdmin != null}">
+        <a th:href="@{/admin/articles/new}" class="btn btn-primary">Create New Article</a>
+        <a th:href="@{/admin/categories/new}" class="btn btn-secondary">Create New Category</a>
+    </div>
 
-        <article class="article-card" th:each="article : ${articles}">
-            <h2>
+    <div th:if="${#lists.isEmpty(articles)}" class="empty">
+        No articles yet. Sign in to create the first one.
+    </div>
+
+    <article class="article-row" th:each="article : ${articles}">
+        <div class="article-row-main">
+            <a class="chip" th:href="@{/categories/{id}(id=${article.category.id})}"
+               th:text="${article.category.name}">History</a>
+            <h3>
                 <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
-            </h2>
-            <div class="article-meta">
-                <span th:text="|Created: ${#temporals.format(article.createdDate, 'd MMMM yyyy')}|">Created: 20 March 2023</span>
-                <span>
-                    Category:
-                    <a th:href="@{/categories/{id}(id=${article.category.id})}"
-                       th:text="${article.category.name}">History</a>
-                </span>
+            </h3>
+            <div class="meta">
+                <span th:text="${#temporals.format(article.createdDate, 'd MMMM yyyy')}">20 March 2023</span>
             </div>
-            <p class="article-preview" th:text="${article.preview}">Short preview of the article body.</p>
-            <div class="card-actions">
-                <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &raquo;</a>
-                <div class="table-actions" th:if="${session.loggedInAdmin != null}">
-                    <a class="btn btn-secondary btn-sm" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
-                    <a class="btn btn-danger btn-sm" th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
-                </div>
-            </div>
-        </article>
+            <p th:text="${article.preview}">Short preview of the article body.</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+        </div>
+        <div class="article-row-actions" th:if="${session.loggedInAdmin != null}">
+            <a class="btn btn-secondary btn-sm" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
+            <a class="btn btn-danger btn-sm" th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+        </div>
+    </article>
 
-    </main>
+</main>
 
-    <footer th:replace="~{fragments/layout :: footer}"></footer>
-</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 
 </body>
 </html>

@@ -3,41 +3,49 @@
 <head th:replace="~{fragments/layout :: head(${category.name})}"></head>
 <body>
 
-<aside th:replace="~{fragments/layout :: sidebar('categories')}"></aside>
+<header th:replace="~{fragments/layout :: topbar('categories')}"></header>
 
-<div class="page">
-    <main class="content">
+<main class="container">
 
-        <header class="page-header">
-            <span class="eyebrow">Category</span>
-            <h1 th:text="${category.name}">History</h1>
-            <p th:if="${category.description != null and !#strings.isEmpty(category.description)}"
-               th:text="${category.description}">Category description.</p>
-        </header>
+    <header class="page-head">
+        <span class="eyebrow">Category</span>
+        <h1 th:text="${category.name}">History</h1>
+        <p th:if="${category.description != null and !#strings.isEmpty(category.description)}"
+           th:text="${category.description}">Category description.</p>
+        <p th:text="${#lists.size(articles) == 1 ? '1 article in this category.' : #lists.size(articles) + ' articles in this category.'}">2 articles in this category.</p>
+    </header>
 
-        <div th:if="${#lists.isEmpty(articles)}" class="empty-state">
-            There are no articles in this category yet.
-        </div>
+    <div class="filter-row">
+        <a th:href="@{/categories}" class="filter-chip">&larr; All categories</a>
+        <a th:href="@{/articles}" class="filter-chip">All articles</a>
+    </div>
 
-        <article class="article-card" th:each="article : ${articles}">
-            <h2>
+    <div th:if="${#lists.isEmpty(articles)}" class="empty">
+        There are no articles in this category yet.
+    </div>
+
+    <article class="article-row" th:each="article : ${articles}">
+        <div class="article-row-main">
+            <a class="chip" th:href="@{/categories/{id}(id=${category.id})}"
+               th:text="${category.name}">History</a>
+            <h3>
                 <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
-            </h2>
-            <div class="article-meta">
-                <span th:text="|Created: ${#temporals.format(article.createdDate, 'd MMMM yyyy')}|">Created: 20 March 2023</span>
+            </h3>
+            <div class="meta">
+                <span th:text="${#temporals.format(article.createdDate, 'd MMMM yyyy')}">20 March 2023</span>
             </div>
-            <p class="article-preview" th:text="${article.preview}">Short preview of the article body.</p>
-            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &raquo;</a>
-        </article>
-
-        <div class="action-row">
-            <a th:href="@{/categories}" class="btn btn-secondary">&laquo; Back to all categories</a>
+            <p th:text="${article.preview}">Short preview of the article body.</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
         </div>
+        <div class="article-row-actions" th:if="${session.loggedInAdmin != null}">
+            <a class="btn btn-secondary btn-sm" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
+            <a class="btn btn-danger btn-sm" th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+        </div>
+    </article>
 
-    </main>
+</main>
 
-    <footer th:replace="~{fragments/layout :: footer}"></footer>
-</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 
 </body>
 </html>

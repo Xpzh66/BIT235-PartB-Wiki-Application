@@ -3,72 +3,70 @@
 <head th:replace="~{fragments/layout :: head(${editing} ? 'Edit article' : 'Create article')}"></head>
 <body>
 
-<aside th:replace="~{fragments/layout :: sidebar('admin')}"></aside>
+<header th:replace="~{fragments/layout :: topbar('admin')}"></header>
 
-<div class="page">
-    <main class="content">
+<main class="container">
 
-        <header class="page-header">
-            <span class="eyebrow">Admin console</span>
-            <h1 th:text="${editing} ? 'Edit article' : 'Create a new article'">Create a new article</h1>
-            <p th:text="${editing} ? 'Change the text and save, or cancel to go back.' : 'The article is published immediately after saving.'">
-                The article is published immediately after saving.
-            </p>
-        </header>
+    <header class="page-head">
+        <span class="eyebrow">Admin console</span>
+        <h1 th:text="${editing} ? 'Edit article' : 'Create a new article'">Create a new article</h1>
+        <p th:text="${editing} ? 'Change the text and save, or cancel to go back.' : 'The article is published immediately after saving.'">
+            The article is published immediately after saving.
+        </p>
+    </header>
 
-        <div th:if="${formError}" class="alert alert-error" th:text="${formError}"></div>
+    <div th:if="${formError}" class="alert alert-error" th:text="${formError}"></div>
 
-        <!--
-          Two forms of validation work together:
-          1. HTML attributes (required, minlength, maxlength) - the browser blocks an empty submit
-          2. static/js/admin-validation.js - checks whitespace-only text and the minimum length
-          The controller repeats the checks with @Valid as a server-side safety net.
-        -->
-        <form class="form-card" th:object="${articleForm}" method="post"
-              th:action="${editing} ? @{/admin/articles/{id}(id=${article.id})} : @{/admin/articles}"
-              id="articleForm" novalidate>
+    <!--
+      Two forms of validation work together:
+      1. HTML attributes (required, minlength, maxlength) - the browser blocks an empty submit
+      2. static/js/admin-validation.js - checks whitespace-only text and the minimum length
+      The controller repeats the checks with @Valid as a server-side safety net.
+    -->
+    <form class="form-shell" th:object="${articleForm}" method="post"
+          th:action="${editing} ? @{/admin/articles/{id}(id=${article.id})} : @{/admin/articles}"
+          id="articleForm" novalidate>
 
-            <div class="form-group">
-                <label for="title">Title</label>
-                <input type="text" id="title" class="form-control" th:field="*{title}"
-                       required minlength="5" maxlength="150"
-                       placeholder="For example: American Revolution">
-                <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
-                <span class="client-error" id="titleError">Please enter a title of at least 5 characters.</span>
-            </div>
+        <div class="field">
+            <label for="title">Title</label>
+            <input type="text" id="title" class="input" th:field="*{title}"
+                   required minlength="5" maxlength="150"
+                   placeholder="For example: American Revolution">
+            <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+            <span class="error-text" id="titleError">Please enter a title of at least 5 characters.</span>
+        </div>
 
-            <div class="form-group">
-                <label for="categoryId">Category</label>
-                <select id="categoryId" class="form-control" th:field="*{categoryId}" required>
-                    <option value="">-- Select a category --</option>
-                    <option th:each="category : ${categories}"
-                            th:value="${category.id}"
-                            th:text="${category.name}">History</option>
-                </select>
-                <span class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></span>
-                <span class="client-error" id="categoryError">Please choose a category.</span>
-            </div>
+        <div class="field">
+            <label for="categoryId">Category</label>
+            <select id="categoryId" class="select" th:field="*{categoryId}" required>
+                <option value="">-- Select a category --</option>
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}">History</option>
+            </select>
+            <span class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></span>
+            <span class="error-text" id="categoryError">Please choose a category.</span>
+        </div>
 
-            <div class="form-group">
-                <label for="content">Content <span class="form-hint">at least 20 characters</span></label>
-                <textarea id="content" class="form-control" th:field="*{content}"
-                          required minlength="20" maxlength="8000"
-                          placeholder="Write the wiki page here..."></textarea>
-                <span class="field-error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></span>
-                <span class="client-error" id="contentError">The content must be at least 20 characters long.</span>
-            </div>
+        <div class="field">
+            <label for="content">Content <span class="hint">at least 20 characters</span></label>
+            <textarea id="content" class="textarea" th:field="*{content}"
+                      required minlength="20" maxlength="8000"
+                      placeholder="Write the wiki page here..."></textarea>
+            <span class="field-error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></span>
+            <span class="error-text" id="contentError">The content must be at least 20 characters long.</span>
+        </div>
 
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary"
-                        th:text="${editing} ? 'Save changes' : 'Create article'">Create article</button>
-                <a th:href="@{/admin}" class="btn btn-secondary">Cancel</a>
-            </div>
-        </form>
+        <div class="form-foot">
+            <button type="submit" class="btn btn-primary"
+                    th:text="${editing} ? 'Save changes' : 'Create article'">Create article</button>
+            <a th:href="@{/admin}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
 
-    </main>
+</main>
 
-    <footer th:replace="~{fragments/layout :: footer}"></footer>
-</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 
 <script th:src="@{/js/admin-validation.js}"></script>
 </body>

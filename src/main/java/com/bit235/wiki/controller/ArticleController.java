@@ -9,6 +9,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.bit235.wiki.model.Article;
 import com.bit235.wiki.service.ArticleService;
+import com.bit235.wiki.service.CategoryService;
 
 /**
  * Public article pages: the list of all articles and a single article.
@@ -19,15 +20,18 @@ import com.bit235.wiki.service.ArticleService;
 public class ArticleController {
 
     private final ArticleService articleService;
+    private final CategoryService categoryService;
 
-    public ArticleController(ArticleService articleService) {
+    public ArticleController(ArticleService articleService, CategoryService categoryService) {
         this.articleService = articleService;
+        this.categoryService = categoryService;
     }
 
-    /** GET /articles - every article, newest first. */
+    /** GET /articles - every article, newest first, with category filters. */
     @GetMapping
     public String list(Model model) {
         model.addAttribute("articles", articleService.findAll());
+        model.addAttribute("categories", categoryService.findAll());
         return "articles";
     }
 

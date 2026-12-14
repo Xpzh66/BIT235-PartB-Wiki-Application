@@ -14,7 +14,7 @@ import com.bit235.wiki.service.ArticleService;
 public class HomeController {
 
     /** Number of articles previewed on the home page. */
-    private static final int RECENT_ARTICLE_COUNT = 5;
+    private static final int RECENT_ARTICLE_COUNT = 3;
 
     private final ArticleService articleService;
 
